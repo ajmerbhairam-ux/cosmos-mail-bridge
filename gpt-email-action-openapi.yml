@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: COSMOS Email Service
+  version: "1.0.0"
+servers:
+  - url: https://YOURAPP.onrender.com
+paths:
+  /send:
+    post:
+      operationId: sendEmail
+      summary: Send an email with optional attachments
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                to:
+                  oneOf:
+                    - type: string
+                    - type: array
+                      items: { type: string }
+                cc:
+                  oneOf:
+                    - type: string
+                    - type: array
+                      items: { type: string }
+                bcc:
+                  oneOf:
+                    - type: string
+                    - type: array
+                      items: { type: string }
+                subject: { type: string }
+                text: { type: string }
+                html: { type: string }
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      filename: { type: string }
+                      contentBase64: { type: string }
+                      contentType: { type: string }
+              required: [to, subject]
+      responses:
+        "200":
+          description: Email sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }
+                  messageId: { type: string }
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
